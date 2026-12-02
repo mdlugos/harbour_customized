@@ -6286,14 +6286,17 @@ static HB_ERRCODE hb_dbfReadDBHeader( DBFAREAP pArea )
       switch( pArea->dbfHeader.bCodePage ) 
       {
          case 0x00:
+         case 0x01:
+         case 0x02:
+         case 0x03:
             hb_strncpy( cID, cdP->id, sizeof( cID ) -1 );
             break;
-         case 0x01:
-            hb_strncpy( cID, "EN", sizeof( cID ) -1 );
-            break;
-         case 0x02:
-            hb_strncpy( cID + 2, "850", sizeof( cID ) -3 );
-            break;
+//         case 0x01:
+//            hb_strncpy( cID, "EN", sizeof( cID ) -1 );
+//            break;
+//         case 0x02:
+//            hb_strncpy( cID + 2, "850", sizeof( cID ) -3 );
+//            break;
          case 0x64:
             hb_strncpy( cID + 2, "852", sizeof( cID ) -3 );
             break;
@@ -6315,7 +6318,7 @@ static HB_ERRCODE hb_dbfReadDBHeader( DBFAREAP pArea )
          case 0x6B:
             hb_strncpy( cID, "TR857", sizeof( cID ) -1 );
             break;
-         case 0x03:
+//         case 0x03:
          case 0xC8:
          case 0xC9:
          case 0xCA:
